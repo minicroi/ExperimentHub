@@ -1,0 +1,57 @@
+name: experimenthub
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: experiments
+      MYSQL_USER: hub
+      MYSQL_PASSWORD: ${HUB_PASSWORD:?set HUB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes: ["experiments:/var/lib/mysql"]
+    ports: ["127.0.0.1:13316:3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 4s
+      retries: 40
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "${HUB_PASSWORD}"]
+    ports: ["127.0.0.1:16389:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${HUB_PASSWORD}", "ping"]
+      interval: 3s
+      retries: 20
+  mq:
+    image: rabbitmq:4-alpine
+    hostname: hubmq
+    environment:
+      RABBITMQ_DEFAULT_USER: hub
+      RABBITMQ_DEFAULT_PASS: ${HUB_PASSWORD}
+    volumes: ["messages:/var/lib/rabbitmq"]
+    ports: ["127.0.0.1:15682:5672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  api:
+    profiles: [full]
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      mq: {condition: service_healthy}
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_PROFILES_ACTIVE: cluster
+      HUB_PASSWORD: ${HUB_PASSWORD}
+      DB_HOST: db:3306
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_RABBITMQ_HOST: mq
+      SPRING_RABBITMQ_PORT: 5672
+    ports: ["127.0.0.1:8091:8091"]
+volumes:
+  experiments:
+  messages:

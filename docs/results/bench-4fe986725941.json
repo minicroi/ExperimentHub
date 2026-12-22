@@ -1,0 +1,99 @@
+{
+  "run": "4fe986725941",
+  "duplicate": {
+    "codes": {
+      "200": 199,
+      "202": 1
+    },
+    "job": {
+      "id": "fa314b74-efbb-47b2-b162-608869381acc",
+      "trials": 500000,
+      "seed": 42,
+      "state": "SUCCEEDED",
+      "attempt": 1,
+      "probability": 0.499142,
+      "failure": null
+    }
+  },
+  "batch": {
+    "count": 40,
+    "peak": 2,
+    "samples": 75,
+    "seconds": 1.845976667
+  },
+  "clients": 32,
+  "rounds": [
+    {
+      "mode": "db",
+      "count": 32000,
+      "qps": 10718.0,
+      "mean_ms": 2.952,
+      "p50_ms": 2.592,
+      "p95_ms": 6.114
+    },
+    {
+      "mode": "redis",
+      "count": 32000,
+      "qps": 11960.1,
+      "mean_ms": 2.643,
+      "p50_ms": 2.266,
+      "p95_ms": 5.705
+    },
+    {
+      "mode": "local",
+      "count": 32000,
+      "qps": 16596.4,
+      "mean_ms": 1.901,
+      "p50_ms": 1.668,
+      "p95_ms": 4.142
+    },
+    {
+      "mode": "redis",
+      "count": 32000,
+      "qps": 12867.3,
+      "mean_ms": 2.449,
+      "p50_ms": 2.109,
+      "p95_ms": 5.272
+    },
+    {
+      "mode": "local",
+      "count": 32000,
+      "qps": 16772.0,
+      "mean_ms": 1.887,
+      "p50_ms": 1.597,
+      "p95_ms": 4.161
+    },
+    {
+      "mode": "db",
+      "count": 32000,
+      "qps": 10571.1,
+      "mean_ms": 2.987,
+      "p50_ms": 2.605,
+      "p95_ms": 6.268
+    },
+    {
+      "mode": "local",
+      "count": 32000,
+      "qps": 17156.1,
+      "mean_ms": 1.84,
+      "p50_ms": 1.507,
+      "p95_ms": 4.214
+    },
+    {
+      "mode": "db",
+      "count": 32000,
+      "qps": 11194.2,
+      "mean_ms": 2.821,
+      "p50_ms": 2.481,
+      "p95_ms": 5.836
+    },
+    {
+      "mode": "redis",
+      "count": 32000,
+      "qps": 11914.2,
+      "mean_ms": 2.643,
+      "p50_ms": 2.285,
+      "p95_ms": 5.649
+    }
+  ]
+}

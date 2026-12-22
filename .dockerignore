@@ -1,0 +1,10 @@
+target
+runtime/
+data
+.env
+*.jar
+
+.git
+.env*
+docs
+scripts

@@ -1,0 +1,15 @@
+{
+  "broker_offline_pending": 1,
+  "recovered": {
+    "id": "db5b00cc-574d-4118-ad1b-134a19091253",
+    "trials": 500000,
+    "seed": 42,
+    "state": "SUCCEEDED",
+    "attempt": 1,
+    "probability": 0.499142,
+    "failure": null
+  },
+  "duplicate_remaining": 0,
+  "final_attempt": 1,
+  "queue": "name\tmessages_ready\tmessages_unacknowledged\nhub.compute\t0\t0\n"
+}

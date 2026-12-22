@@ -1,0 +1,26 @@
+{
+  "before": {
+    "id": "795c5f47-ad91-4cba-87c4-02325ee46b8b",
+    "trials": 10000000,
+    "seed": 42,
+    "state": "RUNNING",
+    "attempt": 1,
+    "probability": null,
+    "failure": null
+  },
+  "after": {
+    "id": "795c5f47-ad91-4cba-87c4-02325ee46b8b",
+    "trials": 10000000,
+    "seed": 42,
+    "state": "SUCCEEDED",
+    "attempt": 2,
+    "probability": 0.5002919,
+    "failure": null
+  },
+  "batch": {
+    "count": 40,
+    "peak": 2,
+    "samples": 85,
+    "seconds": 2.3202367909999992
+  }
+}
